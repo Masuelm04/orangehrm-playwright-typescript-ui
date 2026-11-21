@@ -1,0 +1,27 @@
+services:
+  orangehrm:
+    image: orangehrm/orangehrm:5.9.1
+    platform: linux/amd64
+    ports:
+      - "127.0.0.1:8080:80"
+    depends_on:
+      db:
+        condition: service_healthy
+
+  db:
+    image: mariadb:10.11
+    environment:
+      MARIADB_DATABASE: orangehrm
+      MARIADB_USER: orangehrm
+      MARIADB_PASSWORD: ${ORANGEHRM_DB_PASSWORD:?Set ORANGEHRM_DB_PASSWORD in .env}
+      MARIADB_RANDOM_ROOT_PASSWORD: "yes"
+    healthcheck:
+      test: ["CMD", "healthcheck.sh", "--connect", "--innodb_initialized"]
+      interval: 5s
+      timeout: 5s
+      retries: 20
+    volumes:
+      - orangehrm-db:/var/lib/mysql
+
+volumes:
+  orangehrm-db:
