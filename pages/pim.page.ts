@@ -51,4 +51,37 @@ export class PimPage {
         return this.page.locator(pimLocators.fieldGroup)
             .filter({ has: this.lastNameInput }).locator(pimLocators.fieldError).nth(1);
     }
+
+    async openEmployeeList(): Promise<void> {
+        await this.page.getByRole('link', { name: pimLocators.employeeListLink, exact: true })
+            .click();
+    }
+
+    async searchByEmployeeId(employeeId: string): Promise<void> {
+        await this.employeeIdInput.fill(employeeId);
+
+    await this.page.getByRole('button', { name: pimLocators.searchButton, exact: true })
+        .click();
+    }
+
+    get employeeRows() {
+        return this.page.locator(pimLocators.employeeRows);
+    }
+
+    async openEmployeeForEditing(employeeId: string): Promise<void> {
+        const employeeRow = this.employeeRows.filter({
+            has: this.page.getByRole('cell', { name: employeeId, exact: true })
+        });
+
+        await employeeRow.getByRole('button').filter({ has: this.page.locator(pimLocators.editEmployeeIcon) })
+            .click();
+    }
+
+    async changeLastName(lastName: string): Promise<void> {
+        await this.lastNameInput.fill(lastName);
+    }
+
+    get successToast() {
+        return this.page.locator(pimLocators.successToast);
+    }
 }

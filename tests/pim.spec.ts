@@ -65,4 +65,93 @@ test.describe('PIM — Add employee', () => {
       await expect(page).toHaveURL(addEmployeeUrl);
     });
   });
+
+  test('PIM-03 finds an employee by ID', async ({ page, pimPage }) => {
+    const employee = {
+      firstName: 'Ana',
+      lastName: 'Matos',
+      employeeId: `QA${randomBytes(4).toString('hex').toUpperCase()}`,
+    };
+
+    await test.step('Create an employee for the search', async () => {
+      await pimPage.openAddEmployee();
+      await pimPage.fillEmployeeDetails(employee);
+      await pimPage.saveEmployee();
+
+      await expect(page).toHaveURL(pimLocators.personalDetailsPath);
+    });
+
+    await test.step('Search the employee list by ID', async () => {
+      await pimPage.openEmployeeList();
+      await pimPage.searchByEmployeeId(employee.employeeId);
+    });
+
+    await test.step('Verify the search returns only the matching employee', async () => {
+      const matchingRow = pimPage.employeeRows.filter({
+        has: page.getByRole('cell', {
+          name: employee.employeeId,
+          exact: true,
+        }),
+      });
+
+      await expect(matchingRow).toHaveCount(1);
+      await expect(pimPage.employeeRows).toHaveCount(1);
+
+      await expect(
+        matchingRow.getByRole('cell', {
+          name: employee.firstName,
+          exact: true,
+        }),
+      ).toBeVisible();
+
+      await expect(
+        matchingRow.getByRole('cell', {
+          name: employee.lastName,
+          exact: true,
+        }),
+      ).toBeVisible();
+    });
+  });
+
+  test('PIM-04 persists an updated employee last name', async ({ page, pimPage }) => {
+    const employee = {
+      firstName: 'Ana',
+      lastName: 'Matos',
+      employeeId: `QA${randomBytes(4).toString('hex').toUpperCase()}`,
+    };
+    const updatedLastName = 'Reyes';
+
+    await test.step('Create an employee for the update', async () => {
+      await pimPage.openAddEmployee();
+      await pimPage.fillEmployeeDetails(employee);
+      await pimPage.saveEmployee();
+      await expect(page).toHaveURL(pimLocators.personalDetailsPath);
+    });
+
+    await test.step('Find and open the employee by ID', async () => {
+      await pimPage.openEmployeeList();
+      await pimPage.searchByEmployeeId(employee.employeeId);
+      await pimPage.openEmployeeForEditing(employee.employeeId);
+
+      await expect(pimPage.employeeIdInput).toHaveValue(employee.employeeId);
+      await expect(pimPage.lastNameInput).toHaveValue(employee.lastName);
+    });
+
+    await test.step('Update and save the last name', async () => {
+      await expect(pimPage.successToast).toBeHidden();
+      await pimPage.changeLastName(updatedLastName);
+      await pimPage.saveEmployee();
+      await expect(pimPage.successToast).toBeVisible();
+    });
+
+    await test.step('Reopen the profile and verify the saved last name', async () => {
+      await pimPage.openEmployeeList();
+      await pimPage.searchByEmployeeId(employee.employeeId);
+      await pimPage.openEmployeeForEditing(employee.employeeId);
+
+      await expect(pimPage.employeeIdInput).toHaveValue(employee.employeeId);
+      await expect(pimPage.firstNameInput).toHaveValue(employee.firstName);
+      await expect(pimPage.lastNameInput).toHaveValue(updatedLastName);
+    });
+  });
 });

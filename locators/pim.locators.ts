@@ -8,4 +8,9 @@ export const pimLocators = {
     saveButton: 'Guardar',
     personalDetailsPath: /\/pim\/viewPersonalDetails\/empNumber\/\d+\/?$/,
     fieldError: '.oxd-input-field-error-message',
+    employeeListLink: 'Lista de empleados',
+    searchButton: 'Buscar',
+    employeeRows: '.oxd-table-card [role="row"]',
+    editEmployeeIcon: '.bi-pencil-fill',
+    successToast: '.oxd-toast--success',
 };
