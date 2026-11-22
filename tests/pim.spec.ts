@@ -88,9 +88,7 @@ test.describe('PIM — Add employee', () => {
 
     await test.step('Verify the search returns only the matching employee', async () => {
       const matchingRow = pimPage.employeeRows.filter({
-        has: page.getByRole('cell', {
-          name: employee.employeeId,
-          exact: true,
+        has: page.getByRole('cell', { name: employee.employeeId, exact: true,
         }),
       });
 
@@ -98,17 +96,11 @@ test.describe('PIM — Add employee', () => {
       await expect(pimPage.employeeRows).toHaveCount(1);
 
       await expect(
-        matchingRow.getByRole('cell', {
-          name: employee.firstName,
-          exact: true,
-        }),
+          matchingRow.getByRole('cell', { name: employee.firstName, exact: true }),
       ).toBeVisible();
 
       await expect(
-        matchingRow.getByRole('cell', {
-          name: employee.lastName,
-          exact: true,
-        }),
+        matchingRow.getByRole('cell', { name: employee.lastName, exact: true }),
       ).toBeVisible();
     });
   });
