@@ -108,3 +108,60 @@ test('LEAVE-01 employee can see their approved leave', async ({ browser, loginPa
     await employeeContext.close();
   }
 });
+
+test('LEAVE-02 rejects a request that exceeds the available balance', async ({
+  loginPage,
+  page,
+}) => {
+  const {
+    employeeUsername,
+    employeePassword,
+    leaveExcessFrom,
+    leaveExcessTo,
+  } = environment;
+
+  if (!employeeUsername || !employeePassword) {
+    throw new Error('Set the OrangeHRM employee credentials in .env.');
+  }
+
+  const isoDate = /^\d{4}-\d{2}-\d{2}$/;
+
+  if (
+    !isoDate.test(leaveExcessFrom) ||
+    !isoDate.test(leaveExcessTo) ||
+    leaveExcessFrom >= leaveExcessTo
+  ) {
+    throw new Error(
+      'Set ORANGEHRM_LEAVE_EXCESS_FROM and ORANGEHRM_LEAVE_EXCESS_TO in yyyy-mm-dd.',
+    );
+  }
+
+  const leavePage = new LeavePage(page);
+
+  const applyFormUrl = await test.step('Open the employee leave form', async () => {
+    await loginPage.goto();
+    await loginPage.signIn(employeeUsername, employeePassword);
+    await leavePage.open();
+    await leavePage.openApplyForm();
+    await expect(
+      page.getByRole('button', { name: leaveLocators.applyButton }),
+    ).toBeVisible();
+
+    return page.url();
+  });
+
+  await test.step('Request more days than the available balance', async () => {
+    await leavePage.applyForDateRange(
+      'QA Personal Leave',
+      leaveExcessFrom,
+      leaveExcessTo,
+    );
+  });
+
+  await test.step('Verify the insufficient balance message', async () => {
+    await expect(
+      page.getByText(leaveLocators.insufficientBalanceMessage),
+    ).toBeVisible();
+    await expect(page).toHaveURL(applyFormUrl);
+  });
+});

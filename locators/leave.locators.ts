@@ -10,4 +10,6 @@ export const leaveLocators = {
   requestRows: '.oxd-table-card [role="row"]',
   pendingStatus: /pendiente|pending approval/i,
   scheduledStatus: /programad[oa]|scheduled/i,
+  insufficientBalanceMessage:
+  /saldo insuficiente|saldo excedido|no (?:tiene|hay) disponibilidad suficiente|leave balance exceeded|insufficient (?:leave )?balance/i,
 };

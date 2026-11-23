@@ -7,4 +7,6 @@ export const environment = {
   employeeUsername: process.env.ORANGEHRM_EMPLOYEE_USERNAME?.trim() ?? '',
   employeePassword: process.env.ORANGEHRM_EMPLOYEE_PASSWORD?.trim() ?? '',
   leaveDate: process.env.ORANGEHRM_LEAVE_DATE ?? '',
+  leaveExcessFrom: process.env.ORANGEHRM_LEAVE_EXCESS_FROM ?? '',
+  leaveExcessTo: process.env.ORANGEHRM_LEAVE_EXCESS_TO ?? '',
 };

@@ -29,19 +29,25 @@ export class LeavePage {
   }
 
   async applyForOneDay(leaveType: string, date: string): Promise<void> {
+    await this.applyForDateRange(leaveType, date, date);
+  }
+
+  async applyForDateRange(
+    leaveType: string,
+    from: string,
+    to: string,
+  ): Promise<void> {
     const form = this.page.locator('form');
 
     await form.locator(leaveLocators.leaveTypeSelect).click();
     await form.getByText(leaveType, { exact: true }).click();
 
     const dateInputs = form.locator(leaveLocators.dateInputs);
-    const fromDate = dateInputs.nth(0);
-    const toDate = dateInputs.nth(1);
 
-    await fromDate.fill(date);
-    await fromDate.press('Tab');
-    await toDate.fill(date);
-    await toDate.press('Tab');
+    await dateInputs.nth(0).fill(from);
+    await dateInputs.nth(0).press('Tab');
+    await dateInputs.nth(1).fill(to);
+    await dateInputs.nth(1).press('Tab');
 
     await form.getByRole('button', { name: leaveLocators.applyButton }).click();
   }
