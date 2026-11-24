@@ -24,4 +24,16 @@ export class BuzzPage {
   post(message: string): Locator {
     return this.page.getByText(message, { exact: true });
   }
+
+  get successToast(): Locator {
+    return this.page.locator(buzzLocators.successToast);
+  }
+
+  async deletePost(message: string): Promise<void> {
+    const card = this.page.locator(buzzLocators.postCard).filter({ has: this.post(message) });
+
+    await card.locator(buzzLocators.postMenuButton).click();
+    await this.page.getByText(buzzLocators.deletePostOption).click();
+    await this.page.getByRole('button', { name: buzzLocators.confirmDeleteButton }).click();
+  }
 }
