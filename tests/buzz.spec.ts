@@ -30,22 +30,22 @@ test.describe('Buzz — Employee feed', () => {
     });
   });
 
-//   test('BUZZ-02 deletes a published post from the feed', async ({ buzzPage }) => {
-//     const message = `BUZZ-02 | Post to delete | ${randomUUID()}`;
-//     const post = buzzPage.post(message);
+  test('BUZZ-02 deletes a published post from the feed', async ({ page, buzzPage }) => {
+    const message = `BUZZ-02 | Post to delete | ${randomUUID()}`;
+    const post = buzzPage.post(message);
 
-//     await test.step('Publish a post and locate it in the feed', async () => {
-//       await buzzPage.open();
-//       await buzzPage.publish(message);
-//       await expect(buzzPage.successToast).toBeVisible();
-//     //   await expect(post).toBeVisible({ timeout: 10_000 });
-//     });
+    await test.step('Create a post as the signed-in user and locate it in Buzz', async () => {
+      const response = await page.request.post('/web/index.php/api/v2/buzz/posts', {
+        data: { type: 'text', text: message },
+      });
+      await expect(response).toBeOK();
+      await buzzPage.open();
+      await expect(post).toBeVisible();
+    });
 
-//     await test.step('Delete the post and verify it disappears', async () => {
-//     //   await expect(buzzPage.successToast).toBeHidden();
-//       await buzzPage.deletePost(message);
-//       await expect(buzzPage.successToast).toBeVisible();
-//       await expect(post).toHaveCount(0, { timeout: 10_000 });
-//     });
-//   });
+    await test.step('Delete the post and verify it disappears', async () => {
+      await buzzPage.deletePost(message);
+      await expect(post).toHaveCount(0);
+    });
+  });
 });

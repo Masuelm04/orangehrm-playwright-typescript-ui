@@ -33,7 +33,7 @@ export class BuzzPage {
     const card = this.page.locator(buzzLocators.postCard).filter({ has: this.post(message) });
 
     await card.locator(buzzLocators.postMenuButton).click();
-    await this.page.getByText(buzzLocators.deletePostOption).click();
-    await this.page.getByRole('button', { name: buzzLocators.confirmDeleteButton }).click();
+    await card.getByRole('menu').getByText(buzzLocators.deletePostOption).click();
+    await this.page.getByRole('dialog').getByRole('button', { name: buzzLocators.confirmDeleteButton }).click();
   }
 }
