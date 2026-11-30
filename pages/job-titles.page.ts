@@ -29,7 +29,6 @@ export class JobTitlesPage {
   async saveTitle(title: string): Promise<void> {
     await this.titleInput.fill(title);
     await this.page
-      .getByRole('button', { name: jobTitlesLocators.saveButton, exact: true })
-      .click();
+      .getByRole('button', { name: jobTitlesLocators.saveButton, exact: true }).click();
   }
 }

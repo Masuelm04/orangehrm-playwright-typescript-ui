@@ -35,3 +35,7 @@ Thumbs.db
 /blob-report/
 /playwright/.cache/
 /playwright/.auth/
+
+# Python temporary files
+__pycache__/
+*.pyc

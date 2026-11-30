@@ -15,10 +15,7 @@ test.describe('Admin — Job titles', () => {
     await loginPage.signIn(username, password);
 
     await expect(
-      page.getByRole('link', {
-        name: jobTitlesLocators.adminMenu,
-        exact: true,
-      }),
+      page.getByRole('link', { name: jobTitlesLocators.adminMenu, exact: true })
     ).toBeVisible();
   });
 

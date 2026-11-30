@@ -56,9 +56,7 @@ export class LeavePage {
     const rows = this.page
       .locator(leaveLocators.requestRows)
       .filter({ has: this.page.getByRole('cell').filter({ hasText: date }) })
-      .filter({
-        has: this.page.getByRole('cell', { name: leaveType, exact: true }),
-      });
+      .filter({ has: this.page.getByRole('cell', { name: leaveType, exact: true }) });
 
     if (employee) {
       return rows.filter({

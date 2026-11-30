@@ -16,12 +16,10 @@ export class RecruitmentPage {
 
   async openAddCandidate(): Promise<void> {
     await this.page
-      .getByRole('link', { name: recruitmentLocators.menuLink, exact: true })
-      .click();
+      .getByRole('link', { name: recruitmentLocators.menuLink, exact: true }).click();
 
     await this.page
-      .getByRole('button', { name: recruitmentLocators.addButton })
-      .click();
+      .getByRole('button', { name: recruitmentLocators.addButton }).click();
   }
 
   async fillCandidate(firstName: string, lastName: string, email: string): Promise<void> {
