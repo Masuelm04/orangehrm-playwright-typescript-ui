@@ -35,11 +35,15 @@ test.describe('Buzz — Employee feed', () => {
     const post = buzzPage.post(message);
 
     await test.step('Create a post as the signed-in user and locate it in Buzz', async () => {
+      await buzzPage.open();
+      await expect(buzzPage.postInput).toBeVisible();
+
       const response = await page.request.post('/web/index.php/api/v2/buzz/posts', {
         data: { type: 'text', text: message },
       });
       await expect(response).toBeOK();
-      await buzzPage.open();
+
+      await page.reload();
       await expect(post).toBeVisible();
     });
 
